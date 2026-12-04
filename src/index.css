@@ -1,0 +1,419 @@
+@import 'tailwindcss';
+
+/* Runtime-themeable tokens. The Experience root overrides these with the
+   owner's design settings (see lib/theme.ts). */
+:root {
+  --c-primary: #c2456b;
+  --c-secondary: #e8a0b4;
+  --c-accent: #7a1f3d;
+  --c-cream: #fff8f0;
+  --bg-from: #fde8ee;
+  --bg-via: #fff5f0;
+  --bg-to: #f8d7e0;
+  --f-heading: 'Playfair Display', Georgia, serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+  --f-letter: 'Caveat', cursive;
+}
+
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-secondary: var(--c-secondary);
+  --color-accent: var(--c-accent);
+  --color-cream: var(--c-cream);
+  --font-heading: var(--f-heading);
+  --font-body: var(--f-body);
+  --font-letter: var(--f-letter);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Experience background ---------- */
+.love-bg {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--c-secondary) 35%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, color-mix(in srgb, var(--c-primary) 18%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--bg-from), var(--bg-via) 50%, var(--bg-to));
+  color: var(--c-accent);
+}
+
+.glass-card {
+  background: color-mix(in srgb, white 62%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, white 70%, transparent);
+  box-shadow:
+    0 20px 60px -20px color-mix(in srgb, var(--c-primary) 35%, transparent),
+    0 2px 6px color-mix(in srgb, var(--c-accent) 6%, transparent);
+}
+
+.btn-love {
+  background: linear-gradient(135deg, var(--c-primary), color-mix(in srgb, var(--c-primary) 70%, var(--c-accent)));
+  color: white;
+  box-shadow: 0 10px 25px -8px color-mix(in srgb, var(--c-primary) 70%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s;
+}
+.btn-love:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 16px 32px -10px color-mix(in srgb, var(--c-primary) 80%, transparent);
+}
+.btn-love:active {
+  transform: scale(0.98);
+}
+.btn-soft {
+  background: color-mix(in srgb, white 80%, transparent);
+  color: var(--c-accent);
+  border: 1.5px solid color-mix(in srgb, var(--c-secondary) 70%, transparent);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c-accent) 30%, transparent);
+}
+
+/* ---------- Floating hearts ---------- */
+@keyframes float-up {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--s, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--o, 0.6);
+  }
+  50% {
+    transform: translate3d(var(--drift, 20px), -55vh, 0) rotate(12deg) scale(var(--s, 1));
+  }
+  90% {
+    opacity: var(--o, 0.6);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 20px) * -1), -115vh, 0) rotate(-10deg) scale(var(--s, 1));
+    opacity: 0;
+  }
+}
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  animation: float-up var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1) rotate(45deg);
+  }
+}
+.sparkle {
+  position: absolute;
+  animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* ---------- Entrances ---------- */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.stage-in {
+  animation: stage-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.12);
+  }
+  30% {
+    transform: scale(0.98);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+}
+.heartbeat {
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.gentle-bob {
+  animation: gentle-bob 4s ease-in-out infinite;
+}
+
+@keyframes bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.04);
+  }
+  25% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.98);
+  }
+}
+.bubble-pop {
+  animation: bubble-pop 2.2s ease forwards;
+}
+
+@keyframes card-reveal {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-70deg) translateY(-10px);
+  }
+  60% {
+    opacity: 1;
+    transform: perspective(800px) rotateX(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0);
+  }
+}
+.card-reveal {
+  transform-origin: top center;
+  animation: card-reveal 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Polaroid / scrapbook ---------- */
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 18px;
+  box-shadow:
+    0 18px 40px -18px color-mix(in srgb, var(--c-accent) 45%, transparent),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s;
+}
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.03) !important;
+  box-shadow: 0 28px 50px -20px color-mix(in srgb, var(--c-accent) 55%, transparent);
+  z-index: 2;
+}
+.washi {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--c-secondary) 75%, transparent) 0 8px,
+    color-mix(in srgb, var(--c-secondary) 50%, transparent) 8px 16px
+  );
+  opacity: 0.9;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Envelope ---------- */
+.envelope {
+  position: relative;
+  width: min(340px, 80cqw);
+  aspect-ratio: 3 / 2;
+  cursor: pointer;
+  perspective: 1200px;
+}
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c-secondary) 80%, white);
+  box-shadow: 0 30px 60px -25px color-mix(in srgb, var(--c-accent) 55%, transparent);
+}
+.envelope-letter {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  bottom: 8%;
+  border-radius: 6px;
+  background: var(--c-cream);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s;
+  z-index: 1;
+}
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  pointer-events: none;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--c-secondary) 70%, white), color-mix(in srgb, var(--c-secondary) 88%, var(--c-primary)));
+  box-shadow: inset 0 -10px 30px -20px color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+.envelope-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  z-index: 3;
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.3s;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 55%, var(--c-secondary)), var(--c-secondary));
+  border-radius: 10px 10px 0 0;
+}
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.envelope.open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+.envelope.open .envelope-letter {
+  transform: translateY(-45%);
+}
+
+.letter-paper {
+  background-color: var(--c-cream);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    color-mix(in srgb, var(--c-secondary) 35%, transparent) 35px,
+    color-mix(in srgb, var(--c-secondary) 35%, transparent) 36px
+  );
+  box-shadow:
+    0 30px 70px -30px color-mix(in srgb, var(--c-accent) 50%, transparent),
+    0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Lightbox ---------- */
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.lb-in {
+  animation: lb-in 0.3s ease both;
+}
+@keyframes photo-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes photo-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.photo-in-right {
+  animation: photo-in-right 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.photo-in-left {
+  animation: photo-in-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* No-transition mode chosen by the owner, or the visitor's OS setting */
+.no-motion .stage-in,
+.no-motion .fade-in-up,
+.no-motion .card-reveal {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-heart,
+  .sparkle,
+  .heartbeat,
+  .gentle-bob {
+    animation: none !important;
+    opacity: 0.35;
+  }
+  .stage-in,
+  .fade-in-up,
+  .card-reveal {
+    animation-duration: 0.01s !important;
+  }
+}
+
+/* ---------- Admin helpers ---------- */
+.admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #ead7dc;
+  background: white;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.925rem;
+  color: #3d2a30;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.admin-input:focus {
+  border-color: #d97a95;
+  box-shadow: 0 0 0 3px rgba(217, 122, 149, 0.18);
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
